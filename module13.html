@@ -598,7 +598,7 @@
     
 <section class="hero">
   <h1>الدليل التفاعلي المفصّل: Module 13 — الخوارزميات المستوحاة من الطبيعة + سؤال الفاينل Bat Algorithm</h1>
-  <p>نسخة موسّعة <strong>جملة بجملة ورسمة برسمة</strong> مطابقة لكل كلمة موجودة في ورق الموديول (<code>DS550_M13_A4.pdf</code>): النص الإنجليزي كامل كما هو، تحته الشرح التفصيلي بالعامية المصرية، كل معادلة مفكّكة مع <strong>مثال رقمي سريع</strong>، كل رسمة متفسّرة لوحة بلوحة، وتغطية كاملة لسؤال الفاينل المؤكد <strong>Explain Bat Algorithm</strong> — مع <strong>4 معامل تفاعلية حية</strong> + <strong>10 أسئلة كويز</strong>!</p>
+  <p>نسخة مترابطة كـ <strong>قصة واحدة متصلة</strong> من أول سطر لآخر سطر (مثالنا المستمر: <strong>تصميم كوبري من 10 مواصفات</strong> عشان يطلع أرخص وأمتن!) — كل جزء بيسلّم للّي بعده، وكل معادلة ورسمة مشروحة بالعامية المصرية بمثال رقمي واضح، لحد سؤال الفاينل المؤكد <strong>Explain Bat Algorithm</strong> — مع <strong>4 معامل تفاعلية حية</strong> + <strong>10 أسئلة كويز</strong>!</p>
   <div class="badge-row">
     <span class="badge badge-final">★ FINAL</span><span>سؤال الفاينل المؤكد: <strong>Explain Bat Algorithm (Yang, 2010 · LO #4)</strong></span>
     <span class="badge badge-code">&lt;/&gt; CODE</span><span>معادلات <code>Segregation</code> و<code>Dynamic Mutation</code> و<code>Maximin</code> و<code>Bat Flight</code></span>
@@ -622,14 +622,15 @@
     <strong>(4)</strong> <strong>nondifferentiable</strong> objectives or constraints, or
     <strong>(5)</strong> simulation/analysis programs that <strong>crash</strong> for certain invalid designs.</div>
   <div class="ar-strip">
-    <strong>ليه مش بنستخدم التفاضل (<code>Gradient Descent</code>) وخلاص؟ (5 حالات بيفشل فيها):</strong>
+    <strong>ابدأ القصة: تخيّل إنك مهندس بتصمم كوبري!</strong> مطلوب تختار <strong>10 مواصفات</strong> للكوبري (عدد الأعمدة، نوع الحديد، سمك الكمرة، عرض الطريق... إلخ) عشان يطلع <strong>أرخص ما يمكن ومتين</strong>. لما حاولنا نستخدم التفاضل (<code>Gradient Descent</code>) عشان نلاقي أحسن 10 مواصفات، <strong>فشل في 5 حالات:</strong>
     <ol>
-      <li><strong>متغيرات متقطّعة (<code>discrete-valued</code>):</strong> زي عدد أسنان ترس، أو عدد طبقات شبكة عصبية (<code>3</code> أو <code>4</code> طبقات — ما ينفعش تشتق بالنسبة لرقم صحيح زي <code>3.2</code> طبقة!).</li>
+      <li><strong>متغيرات متقطّعة (<code>discrete-valued</code>):</strong> عدد الأعمدة لازم يكون عدد صحيح (<code>4</code> أعمدة، مينفعش تشتق بالنسبة لـ <code>4.3</code> عمود!).</li>
       <li><strong>عدد ضخم جداً من المتغيرات (<code>large number</code>):</strong> حساب المشتقات الجزئية والـ Hessian بيبقى مكلف جداً وبطيء.</li>
-      <li><strong>قمم ووديان محلية كتير (<code>multiple local minima / maxima / saddle points</code>):</strong> الـ Gradient بيزحلق جوه أول حفرة قريبة من نقطة البداية و<strong>يفتكر نفسه وصل للقاع</strong> مع إن في حفرة أعمق بكتير في حتة تانية!</li>
-      <li><strong>دوال غير قابلة للاشتقاق (<code>nondifferentiable</code>):</strong> دوال فيها كسور حادة أو قفزات (<code>step functions / if-else</code>) ملهاش ميل/مشتقة أصلاً.</li>
-      <li><strong>برامج محاكاة بتفشل/بتعمل Crash:</strong> في الهندسة ساعات تجرّب تصميم غير منطقي (زي سمك ماسورة بالسالب) فيقوم برنامج المحاكاة يوقع (<code>crash</code>) — التفاضل يقف فوراً، أما الخوارزميات الجينية فترمي التصميم ده وتكمّل شغل عادي!</li>
+      <li><strong>قمم ووديان محلية كتير (<code>multiple local minima / maxima / saddle points</code>):</strong> الـ Gradient بيزحلق جوه أول حفرة قريبة من نقطة البداية و<strong>يفتكر نفسه وصل لأرخص كوبري</strong> مع إن في تصميم أرخص بكتير في حتة تانية!</li>
+      <li><strong>دوال غير قابلة للاشتقاق (<code>nondifferentiable</code>):</strong> شروط وقوانين فيها كسور حادة أو قفزات (<code>step functions / if-else</code>) ملهاش ميل/مشتقة أصلاً.</li>
+      <li><strong>برامج محاكاة بتفشل/بتعمل Crash:</strong> لو جرّبت سمك كمرة بالسالب أو تصميم غير منطقي، برنامج فحص الكوبري يوقع (<code>crash</code>) — التفاضل يقف فوراً، أما الخوارزميات الجينية فترمي التصميم ده وتكمّل شغل عادي!</li>
     </ol>
+    <div class="eg-tip"><strong>🔗 إيه علاقة ده بالخطوة الجاية (Slide 5)؟</strong> طالما التفاضل فشل، قررنا نلجأ لـ <strong>الخوارزمية الجينية (<code>Genetic Algorithm</code>)</strong>: نولّد كباري ونخلّي الكويس منها «يتزاوج» ويطلّع كوبري أحسن! <strong>بس فوراً بيظهر سؤال:</strong> <em>«عشان أخلّي كوبري يتزاوج مع كوبري جوه الكمبيوتر، أكتب الـ 10 مواصفات بتوع الكوبري إزاي ككروموسوم؟»</em> &larr; <strong>ده بالظبط سبب وجود الرسمتين في Slide 5!</strong></div>
   </div>
 </div>
 
@@ -637,14 +638,23 @@
 <div class="sentence-card">
   <div class="en-strip"><span class="label-pill">1.2a · Slides 5–6</span> <strong>Chromosomes &amp; Generations:</strong> A chromosome packs design variables side by side (<strong>value</strong> or <strong>binary</strong> strings). Starting from <i>N</i> random chromosomes, GA evolves across <i>M</i> generations.</div>
   <div class="ar-strip">
-    <strong>يعني إيه كروموسوم وجين وجيل؟</strong>
+    <strong>الرسمتين في Slide 5 هما الطريقتين اللي بنكتب بيهم «تصميم الكوبري» جوه الكمبيوتر:</strong>
     <ul>
-      <li><strong>الكروموسوم (<code>Chromosome</code>):</strong> «صف أرقام» بيمثّل <strong>حل كامل مقترح</strong> للمسألة! كل خانة جواه اسمها <strong>جين (<code>Gene</code>)</strong> وتمثّل متغير تصميم واحد (<code>x<sub>1</sub>, x<sub>2</sub>, &hellip;</code>).</li>
-      <li><strong>الجيل (<code>Generation</code>):</strong> بنبدأ بـ <strong><i>N</i></strong> كروموسوم عشوائي (السكان / <code>Population</code>)، ونطوّرهم عبر <strong><i>M</i></strong> جيل لحد ما نوصل لأحسن حل.</li>
-      <li><strong>ليه بنقسم على <code>2<sup>3</sup> &minus; 1 = 7</code> مش <code>8</code> في التمثيل الثنائي (بص على رسمة Slide 5 تحت)؟</strong>
-        لأن 3 خانات Binary بيدونا <strong>8 قيم</strong> (من <code>000</code> لحد <code>111</code>)، وما بين 8 نقط فيه <strong>7 مسافات متساوية بس</strong>!
-        فلو المدى من <code>3.000</code> لـ <code>9.000</code> &larr; طول الخطوة (الدقة / <code>Precision</code>) = <code>(9 &minus; 3) &divide; 7 = 6 &divide; 7 = <strong>0.857</strong></code>! (عشان كده <code>000 = 3.000</code>، <code>001 = 3.857</code>، <code>010 = 4.714</code>... لحد <code>111 = 9.000</code>).</li>
+      <li><strong>1. الكروموسوم (<code>Chromosome</code>) بالقيم المباشرة (<code>Fig. 5.1</code>):</strong> نرصّ الـ 10 مواصفات بتوع الكوبري بأرقامهم الحقيقية في شريط واحد — أول 6 خانات أعداد صحيحة (مثلاً <code>4</code> أعمدة، <code>3</code> دعامات، نوع الحديد <code>1</code>...)، وآخر 4 خانات أرقام عشرية (سمك الكمرة <code>3.572</code> سم، عرض الطريق <code>6.594</code> م...). الشريط كله = <strong>كوبري واحد (كروموسوم)</strong>، وكل خانة = <strong>مواصفة واحدة (جين)</strong>!</li>
+      <li><strong>2. التمثيل الثنائي (<code>Binary Encoding</code> — جدول الأصفار والوحايد):</strong> بدل الرقم العشري، نحول كل مواصفة لأصفار ووحايد (<code>0</code> و<code>1</code>) عشان التزاوج والطفرة يبقوا سهلين جداً!</li>
+      <li><strong>السؤال المهم: بنقسم إيه بالظبط؟ وليه قسمنا على <code>7</code> مش <code>8</code>؟</strong>
+        <br/>امسك مواصفة واحدة من الكوبري — مثلاً <strong>سمك الكمرة</strong> — والمسموح بيه بين <strong><code>3.000</code> سم</strong> و<strong><code>9.000</code> سم</strong>.
+        <br/>&bull; <strong>بنقسم طول المسافة (المدى):</strong> <code>9.000 &minus; 3.000 = <strong>6 سم</strong></code>.
+        <br/>&bull; ومعانا <strong><code>3 bits</code></strong> يعني <code>2<sup>3</sup> = <strong>8</strong></code> أكواد (<code>000</code> لحد <code>111</code>).
+        <br/>&bull; <strong>بص على صوابع إيدك:</strong> إيدك فيها <strong>5 صوابع</strong>، بس <strong>الفراغات اللي بينهم 4 بس</strong> (<code>5 &minus; 1 = 4</code>)! نفس الكلام هنا: حط الـ 8 أكواد على مسطرة من <code>3.000</code> لـ <code>9.000</code>، هتلاقي بينهم <strong>7 خطوات/فراغات بس (<code>2<sup>3</sup> &minus; 1 = 7</code>)!</strong>
+        <pre dir="ltr" style="background:#F8FAFC;border:1px solid #CBD5E1;border-radius:8px;padding:8px 10px;font-family:'Cascadia Code',Consolas,monospace;font-size:0.74rem;line-height:1.45;overflow-x:auto;margin:7px 0;color:#0F172A;text-align:left;">3.000    3.857    4.714    5.571    6.429    7.286    8.143    9.000
+  ●────────●────────●────────●────────●────────●────────●────────●
+ 000      001      010      011      100      101      110      111
+     (1)      (2)      (3)      (4)      (5)      (6)      (7)  &larr; 7 gaps!</pre>
+        &bull; عشان كده طول الخطوة الواحدة = <code>(9.000 &minus; 3.000) &divide; 7 = 6 &divide; 7 = <strong>0.857</strong></code>. لو بدأت من <code>3.000</code> وزوّدت <code>0.857</code> سبع مرات هتوصل لـ <strong><code>9.000</code> بالملّي</strong>! (إنما لو قسمت غلط على <code>8</code> كنت هتقف عند <code>8.25</code> وعمرك ما كنت هتوصل لـ <code>9.000</code>!).
+      </li>
     </ul>
+    <div class="eg-tip"><strong>🔗 ده بيسلّمنا للخطوة الجاية (Slides 7–8):</strong> دلوقتي عملنا <strong>50 كروموسوم عشوائي</strong> (= 50 تصميم كوبري — ده الجيل الأول). السؤال الطبيعي فوراً: <em>«أعرف منين أنهي كوبري أحسن، وإزاي أستبعد الكوبري اللي هينهار (كاسر قيد السلامة)؟»</em> &larr; ده شغل <strong>دالة اللياقة (<code>Fitness</code>)</strong>!</div>
   </div>
 </div>
 
@@ -664,15 +674,16 @@
   <div class="en-strip"><span class="label-pill">1.2b · Slides 7–8</span> <strong>Constraint Feasibility:</strong> With objective <i>f</i> (minimized) and scaled constraints <i>g<sub>i</sub></i> &le; 0, define <code>g = max(0, g<sub>1</sub>, &hellip;, g<sub>m</sub>)</code> (<code>g = 0</code> feasible; <code>g &gt; 0</code> infeasible).
     <br/><strong>Penalty vs. Segregation Fitness:</strong> Penalty fitness <code>f + P&middot;g</code> depends on tuning <i>P</i> (if <i>P</i> is too small, infeasible designs wrongly outscore feasible ones!). Parameter-free <strong>Segregation Fitness</strong> avoids <i>P</i> and guarantees <strong>every feasible design beats every infeasible one</strong>, where <i>f</i><sub>max</sub><sup>feas</sup> is the worst <i>f</i> among feasible designs in that generation.</div>
   <div class="ar-strip">
-    <strong>مثال رقمي يورّيك ليه <code>Segregation Fitness</code> أذكى من <code>Penalty</code> بمراحل!</strong>
-    افترض بنحاول <strong>نقلّل التكلفة (<code>Minimize f</code>)</strong>، وعندنا تصميمين:
+    <strong>نكمّل قصة الكوبري: معانا 50 كوبري — أنهي واحد «أحسن»؟ (مثال رقمي يفضح <code>Penalty</code>!):</strong>
+    افترض بنحاول <strong>نقلّل التكلفة (<code>Minimize f</code>)</strong>، وقدامنا كوبريين:
     <ul>
-      <li><strong>التصميم A (سليم / <code>Feasible</code>):</strong> تكلفته <code>f = 20</code> ومطابق لكل القيود (<code>g = 0</code>).</li>
-      <li><strong>التصميم B (مخالف / <code>Infeasible</code>):</strong> تكلفته رخيصة <code>f = 10</code> بس <strong>كاسر قيد السلامة</strong> بـ <code>g = 1.2</code>!</li>
+      <li><strong>الكوبري A (سليم / <code>Feasible</code>):</strong> تكلفته <code>f = 20</code> ومطابق لكل شروط السلامة (<code>g = 0</code>).</li>
+      <li><strong>الكوبري B (مخالف وهينهار / <code>Infeasible</code>):</strong> تكلفته رخيصة <code>f = 10</code> بس <strong>كاسر قيد السلامة</strong> بـ <code>g = 1.2</code>!</li>
     </ul>
-    <div class="eg-tip warn"><strong>قارن الطريقتين (اللي قيمته <em>أصغر</em> يكسب!):</strong>
-      <br/>&bull; <strong>بطريقة <code>Penalty</code> مع <code>P = 3</code> (صغير):</strong> التصميم المخالف B ياخد <code>10 + 3&times;1.2 = <strong>13.6</strong></code> &lt; <code>20</code>! <strong>خطأ فادح!</strong> كسب التصميم المخالف لأن <i>P</i> كانت صغيرة!
-      <br/>&bull; <strong>بطريقة <code>Segregation</code> (بدون أي معامل <i>P</i>!):</strong> أسوأ تصميم سليم في الجيل <code>f<sub>max</sub><sup>feas</sup> = 20</code> &larr; إذن التصميم المخالف B ياخد <code>20 + 1.2 = <strong>21.2</strong></code> &gt; <code>20</code>! <strong>مضمون رياضياً</strong> إن أي تصميم سليم يغلب أي تصميم مخالف!</div>
+    <div class="eg-tip warn"><strong>قارن الطريقتين (اللي رقمه <em>أصغر</em> يكسب!):</strong>
+      <br/>&bull; <strong>بطريقة <code>Penalty</code> مع <code>P = 3</code> (صغير):</strong> الكوبري المخالف B ياخد <code>10 + 3&times;1.2 = <strong>13.6</strong></code> &lt; <code>20</code>! <strong>كارثة!</strong> الخوارزمية فضّلت الكوبري اللي هينهار لأن <i>P</i> كانت صغيرة!
+      <br/>&bull; <strong>بطريقة <code>Segregation</code> (بدون أي معامل <i>P</i>!):</strong> أسوأ كوبري سليم في الجيل <code>f<sub>max</sub><sup>feas</sup> = 20</code> &larr; إذن الكوبري المخالف B ياخد <code>20 + 1.2 = <strong>21.2</strong></code> &gt; <code>20</code>! <strong>مضمون رياضياً</strong> إن أي كوبري سليم يغلب أي كوبري مخالف!</div>
+    <div class="eg-tip"><strong>🔗 وده بيسلّمنا للسكشن الجاي (Section 2):</strong> خلاص كل كوبري من الـ 50 خد درجته! <strong>إزاي نختار الكباري الشاطرة «تتزاوج» وتطلّع الجيل التاني (أحسن من الأول)؟</strong> &larr; ده بالظبط شغل <strong>دورة الجيل الـ 4!</strong></div>
   </div>
 </div>
 
@@ -722,15 +733,17 @@
     <br/>&bull; <strong>Tournament Selection (Slide 10):</strong> Pick <i>k</i> (e.g. <i>k</i>=3) random designs &rarr; fittest becomes mother; repeat for 3 more &rarr; fittest becomes father. Changing tournament size adjusts selection pressure!
     <br/>&bull; <strong>Roulette-Wheel Selection (Slide 11):</strong> Partition <code>[0, 1]</code> into <i>N</i> subintervals of length &prop; (<code>1 / fitness</code>) (for minimized positive fitness); better designs occupy wider slices. Spin two uniform random draws on <code>[0, 1]</code> to pick mother &amp; father.</div>
   <div class="ar-strip">
-    <strong>تفكيك طريقتي اختيار الأبوين (مع مثال رقمي للروليت):</strong>
+    <strong>الخطوة 1 في توليد الجيل التاني — ليه ما نختارش أحسن كوبريين دايماً وخلاص؟</strong>
+    لو اخترت أحسن اتنين بس وكرّرتهم، كل الكباري الجديدة هتطلع نسخ كربون من بعض وهنموت التنوّع! عشان كده بنختار الأم والأب بفرص ذكية:
     <ul>
-      <li><strong>انتخاب البطولة (<code>Tournament Selection</code>):</strong> تسحب 3 تصاميم عشوائي وتخليهم يتنافسوا &larr; <strong>الأقوى</strong> فيهم يبقى «الأم»! وتكررها تاني على 3 عشوائيين &larr; الأقوى يبقى «الأب». (لو كبّرت <code>k</code> لـ 5 أو 10، يرتفع «ضغط الانتخاب» فتكسب القويين بس وممكن تخسر التنوّع!).</li>
-      <li><strong>عجلة الروليت (<code>Roulette-Wheel</code>) بمثال 3 تصاميم:</strong>
-        افترض بنقلّل اللياقة (الأقل = الأحسن!) والقيم هي <code>[2, 4, 4]</code>:
+      <li><strong>انتخاب البطولة (<code>Tournament Selection</code>):</strong> تسحب 3 كباري عشوائي وتخليهم يتنافسوا &larr; <strong>الأقوى</strong> فيهم يبقى «الأم»! وتكررها تاني على 3 عشوائيين &larr; الأقوى يبقى «الأب». (لو كبّرت <code>k</code> لـ 5 أو 10، يرتفع «ضغط الانتخاب» فتكسب القويين بس وممكن تخسر التنوّع!).</li>
+      <li><strong>عجلة الروليت (<code>Roulette-Wheel</code>) بمثال 3 كباري:</strong>
+        افترض تكلفتهم (الأقل = الأحسن!) هي <code>[2, 4, 4]</code>:
         <br/>نحسب المقلوب <code>1 / fitness</code> = <code>[0.50, 0.25, 0.25]</code> (مجموعهم = <code>1.00</code>).
-        <br/>فالأقسام على <code>[0, 1]</code> تبقى: التصميم الأول ياخد <strong><code>50%</code></strong> (<code>[0, 0.50]</code>)، والتاني <strong><code>25%</code></strong> (<code>[0.50, 0.75]</code>)، والتالت <strong><code>25%</code></strong> (<code>[0.75, 1.00]</code>)!
+        <br/>فالأقسام على <code>[0, 1]</code> تبقى: الكوبري الأول ياخد <strong><code>50%</code></strong> (<code>[0, 0.50]</code>)، والتاني <strong><code>25%</code></strong> (<code>[0.50, 0.75]</code>)، والتالت <strong><code>25%</code></strong> (<code>[0.75, 1.00]</code>)!
         نلف العجلة مرتين (رقمين عشوائيين بين 0 و1) فنختار الأم والأب — الأحسن ليه <strong>ضعف الفرصة</strong> بس الباقيين لسه ليهم أمل!</li>
     </ul>
+    <div class="eg-tip"><strong>🔗 وبعد ما اخترنا الكوبري الأم والكوبري الأب:</strong> إزاي نخلط مواصفاتهم عشان نطلّع كباري جديدة أحسن منهم؟ ده شغل <strong>الخطوات 2 و3 و4 (التزاوج &rarr; الطفرة &rarr; النخبة)!</strong></div>
   </div>
 </div>
 
@@ -741,20 +754,22 @@
     <br/><strong>Dynamic Mutation (Slides 13–14):</strong> Applied per gene with <em>low</em> probability <i>p<sub>m</sub></i> &ll; <i>p<sub>c</sub></i> to preserve diversity. Continuous dynamic mutation scales perturbation via &alpha; = (1 &minus; (<i>j</i>&minus;1)/<i>M</i>)<sup>&beta;</sup>: high early (&alpha; &approx; 1 &rarr; global search), tightening near zero in late generations <i>j</i> &rarr; <i>M</i> (&beta; tunes decay!).
     <br/><strong>Elitism (Slide 15):</strong> Combine <i>N</i> parents + <i>N</i> children (2<i>N</i> total), sort by fitness, and keep top <i>N</i> &mdash; guaranteeing best solutions never vanish!</div>
   <div class="ar-strip">
-    <strong>تفكيك الخطوات 2 و3 و4:</strong>
+    <strong>نكمّل قصة الجيل التاني (كل خطوة بتحل مشكلة اللي قبلها!):</strong>
     <ul>
-      <li><strong>التزاوج (<code>Crossover</code>):</strong> بنطبّقه باحتمال عالي <i>p<sub>c</sub></i> (مثلاً 0.8)، وإلا الأبوين يعدّوا زي ما هما. فيه نوعين: <strong><code>Single-point</code></strong> (نقطع عند نقطة واحدة ونبدّل الذيول زي الرسمة تحت) و<strong><code>Uniform</code></strong> (نرمي عملة عند كل جين لوحده: يا ياخد من الأم يا من الأب!).</li>
-      <li><strong>الطفرة الديناميكية (<code>Dynamic Mutation</code>) بمثال رقمي للأس <code>&alpha;</code>:</strong>
-        بنطبّقها باحتمال <strong>صغير جداً</strong> (<i>p<sub>m</sub></i> &ll; <i>p<sub>c</sub></i> زي 0.01) عشان نحافظ على التنوّع ومنقعش في حل محلي.
+      <li><strong>الخطوة 2 — التزاوج (<code>Crossover</code>):</strong> بنخلط مواصفات الكوبري الأم والأب باحتمال عالي <i>p<sub>c</sub></i> (مثلاً 0.8)، وإلا يعدّوا زي ما هما. فيه نوعين: <strong><code>Single-point</code></strong> (نقطع عند نقطة واحدة ونبدّل الذيول زي الرسمة تحت) و<strong><code>Uniform</code></strong> (نرمي عملة عند كل مواصفة لوحدها: يا من الأم يا من الأب!).</li>
+      <li><strong>الخطوة 3 — الطفرة (<code>Dynamic Mutation</code>) — <em>ليه محتاجينها بعد التزاوج؟</em></strong>
+        تخيّل لو كل الـ 50 كوبري في البداية <strong>مفيش ولا واحد فيهم فيه نوع الحديد المثالي</strong>! التزاوج بيلفّ نفس الجينات القديمة فمش هيخترعه من العدم! هنا بتيجي الطفرة بنسبة <strong>صغيرة جداً</strong> (<i>p<sub>m</sub></i> &ll; <i>p<sub>c</sub></i> زي 0.01) عشان تجرّب قيمة جديدة وتحمي التنوّع.
         لو عندنا <code>M = 50</code> جيل و<code>&beta; = 1</code>:
         <ul>
           <li>في <strong>أول جيل (<code>j = 1</code>):</strong> <code>&alpha; = (1 &minus; 0/50)<sup>1</sup> = <strong>1.00</strong></code> (قفزات واسعة = استكشاف عالمي!).</li>
           <li>في <strong>نص الطريق (<code>j = 26</code>):</strong> <code>&alpha; = (1 &minus; 25/50)<sup>1</sup> = <strong>0.50</strong></code> (خطوات متوسطة).</li>
-          <li>في <strong>آخر جيل (<code>j = 50</code>):</strong> <code>&alpha; = (1 &minus; 49/50)<sup>1</sup> = <strong>0.02</strong></code> (تعديلات ميكروسكوبية ناعمة = استغلال!).</li>
+          <li>في <strong>آخر جيل (<code>j = 50</code>):</strong> <code>&alpha; = (1 &minus; 49/50)<sup>1</sup> = <strong>0.02</strong></code> (تعديلات ميكروسكوبية ناعمة = دقة!).</li>
         </ul>
       </li>
-      <li><strong>الاحتفاظ بالنخبة (<code>Elitism</code>):</strong> لو عندي <code>N = 10</code> آباء وولّدنا <code>10</code> أبناء &larr; نخلطهم كلهم (<code>2N = 20</code> تصميم)، نرتّبهم من الأحسن للأسوأ، و<strong>ناخد أحسن 10 بس</strong>! ده يضمن إن أحسن حل وصلناله عمره ما يضيع!</li>
+      <li><strong>الخطوة 4 — النخبة (<code>Elitism</code>) — <em>ليه محتاجينها بعد التزاوج والطفرة؟</em></strong>
+        طب لو الكوبري «الطفل» بعد التزاوج والطفرة طلع <strong>أسوأ</strong> من أبوه وأمه؟ نرمي أحسن كوبري لقيناه؟ <strong>لأ!</strong> نخلط الـ <code>N</code> آباء مع الـ <code>N</code> أبناء (<code>2N = 100</code> كوبري)، نرتّبهم من الأحسن للأسوأ، و<strong>ناخد أحسن 50 بس</strong>! ده يضمن إن أحسن كوبري عمره ما يضيع!</li>
     </ul>
+    <div class="eg-tip"><strong>🔗 ده بيسلّمنا للسكشن الجاي (Section 3):</strong> لحد هنا كنا بنصمم الكوبري على <strong>هدف واحد بس (التكلفة)</strong>! طب لو العميل قالك: <em>«لأ! أنا عايز <strong>أرخص كوبري (Cost)</strong> وكمان <strong>أقل انحناء (Deflection)</strong> مع بعض!»</em> &larr; هنا بنخش على <strong><code>Pareto Front</code></strong> (وبعد نظرة سريعة على ضبط الـ Hyperparameters في Slide 16)!</div>
   </div>
 </div>
 
@@ -815,12 +830,13 @@
 <div class="sentence-card">
   <div class="en-strip"><span class="label-pill">3.1 · Slide 16</span> <strong>Hyperparameter Tuning &mdash; Grid Search vs. Random Search:</strong> <strong>Grid Search</strong> exhaustively tests every parameter combination &mdash; accurate yet prohibitively slow on large spaces. <strong>Random Search</strong> tests a fixed budget of random trials &mdash; much faster, though unlikely to locate the exact best combination; <strong>nature-inspired heuristics</strong> guide the search efficiently across rugged spaces!</div>
   <div class="ar-strip">
-    <strong>ليه بنستعمل الخوارزميات الطبيعية لضبط الـ Hyperparameters؟</strong>
+    <strong>فاصل تطبيقي سريع في ML (Slide 16) قبل ما نرجع لهدفي الكوبري:</strong> نفس الفكرة بتاعة الـ GA بنستخدمها في ضبط الـ <strong>Hyperparameters</strong> لموديلات الماشين ليرنينج:
     <ul>
       <li><strong><code>Grid Search</code>:</strong> بيجرّب <strong>كل</strong> التركيبات الممكنة &larr; دقيق بس <strong>بطيء جداً ومستحيل</strong> لو المعاملات كتير!</li>
       <li><strong><code>Random Search</code>:</strong> بيجرّب شوية اختيارات عشوائية في حدود الوقت &larr; أسرع بكتير بس <strong>احتمال يقع في أحسن نقطة بالظبط ضعيف</strong>.</li>
       <li><strong><code>Nature-Inspired</code>:</strong> حل وسط ذكي! بتستفيد من نتائج التجارب السابقة وتوجّه البحث نحو المناطق الواعدة بسرعة!</li>
     </ul>
+    <div class="eg-tip"><strong>🔗 ودلوقتي نرجع للكوبري:</strong> عرفنا نحل هدف واحد — طب لو عندنا <strong>هدفين متعارضين مع بعض (<code>Cost</code> و<code>Deflection</code>)</strong>؟</div>
   </div>
 </div>
 
@@ -831,19 +847,23 @@
     <br/><strong>Ranking vs. Scoring Fitness (Slide 18):</strong> Peel off Pareto Rank 1 (<code>A, B, H, J</code>), temporarily delete them, find Rank 2 (<code>C, D, I</code>), Rank 3 (<code>E, G</code>), Rank 4 (<code>F</code>). Unlike scoring fitness (<code>C=2, D=3</code>), designs on the same front share equal rank (<code>Rank 2</code>).
     <br/><strong>Maximin Fitness (Slide 19):</strong> Design <i>i</i> is <strong>dominated</strong> iff max<sub><i>j</i>&ne;<i>i</i></sub> (min<sub><i>k</i></sub> (<i>f<sub>k</sub><sup>i</sup></i> &minus; <i>f<sub>k</sub><sup>j</sup></i>)) &ge; 0; thus <strong>negative maximin fitness</strong> identifies Pareto-optimal solutions!</div>
   <div class="ar-strip">
-    <strong>فهم كل مفهوم بمثال رقمي سريع:</strong>
+    <strong>العميل طلب حاجتين عكس بعض في الكوبري: أقل تكلفة (<code>Cost</code>) وأقل انحناء (<code>Deflection</code>)!</strong>
+    الحديد الرخيص بيتني أكتر، والحديد القوي أغلى — فمفيش كوبري واحد يكسب في الاتنين!
     <ul>
-      <li><strong>يعني إيه <code>Pareto Optimal</code> (غير مهيمن عليه)؟</strong> زي شراء عربية (عايز تقلّل <strong>السعر</strong> وتقلّل <strong>الاستهلاك</strong>): مفيش عربية أرخص وأقل استهلاك مع بعض، فبتطلعلك «مجموعة» أحسن اختيارات (جبهة باريتو). لو عربية أغلى <strong>و</strong>أكتر استهلاك من عربية تانية &larr; تبقى <strong>مهيمن عليها (<code>Dominated</code>)</strong> ونرميها!</li>
-      <li><strong>الفرق بين <code>Ranking</code> و<code>Scoring Fitness</code> (Fig. 5.7):</strong>
-        في <strong><code>Ranking</code></strong> بنشيل الطبقة الأولى (<code>A, B, H, J</code>) كلها ونديها <code>Rank 1</code>، وبعدين الطبقة التانية (<code>C, D, I</code>) تاخد <code>Rank 2</code> بالتساوي! أما في <strong><code>Scoring</code></strong> فبنعد «كام تصميم يهيمن عليه» فتلاقي مثلاً <code>C</code> واخد <code>2</code> و<code>D</code> واخد <code>3</code> رغم إنهم على نفس الطبقة!</li>
-      <li><strong>إثبات رقمي لقانون <code>Maximin Fitness</code> (على تصاميم Slide 20 تحته):</strong>
-        <ul>
-          <li><strong>فحص التصميم <code>D6 = (9, 6)</code> ضد <code>D1 = (9, 2)</code>:</strong>
-            <code>min(9&minus;9, 6&minus;2) = min(0, +4) = <strong>0 &ge; 0</strong></code> &larr; إذن <code>D6</code> <strong>مهيمن عليه (Dominated)!</strong></li>
-          <li><strong>فحص التصميم <code>D1 = (9, 2)</code> ضد كل الباقيين (<code>D2..D6</code>):</strong>
-            vs D2: <code>min(+7, &minus;7) = &minus;7</code> | vs D3: <code>&minus;6</code> | vs D4: <code>min(&minus;1, +1) = &minus;1</code> | vs D5: <code>&minus;4</code> | vs D6: <code>&minus;4</code>.
-            <br/>أكبر رقم فيهم: <code>max(&minus;7, &minus;6, &minus;1, &minus;4, &minus;4) = <strong>&minus;1 &lt; 0</strong></code> &larr; إذن <code>D1</code> <strong>Pareto Optimal!</strong></li>
-        </ul>
+      <li><strong>يعني إيه <code>Pareto Optimal</code> (غير مهيمن عليه)؟</strong> بنطلع «مجموعة» أحسن اختيارات (<strong>جبهة باريتو</strong>) مفيش كوبري أحسن منها في الهدفين معاً. لو كوبري أغلى <strong>و</strong>أكتر انحناء من كوبري تاني &larr; يبقى <strong>مهيمن عليه (<code>Dominated</code>)</strong> ونرميه!</li>
+      <li><strong>طب إزاي ندي كل كوبري «درجة لياقة واحدة» عشان الـ GA يشتغل رغم وجود هدفين؟</strong> عندك طريقتين:
+        <ol>
+          <li><strong><code>Ranking</code> مقابل <code>Scoring</code> (Fig. 5.7):</strong> في <strong><code>Ranking</code></strong> بنشيل الطبقة الأولى (<code>A, B, H, J</code>) كلها ونديها <code>Rank 1</code>، وبعدين الطبقة التانية (<code>C, D, I</code>) تاخد <code>Rank 2</code> بالتساوي! أما في <strong><code>Scoring</code></strong> فبنعد «كام تصميم يهيمن عليه» فتلاقي مثلاً <code>C</code> واخد <code>2</code> و<code>D</code> واخد <code>3</code> رغم إنهم على نفس الطبقة!</li>
+          <li><strong>معادلة <code>Maximin Fitness</code> (مثال رقمي من Slide 20 تحته):</strong>
+            <ul>
+              <li><strong>فحص <code>D6 = (9, 6)</code> ضد <code>D1 = (9, 2)</code>:</strong>
+                <code>min(9&minus;9, 6&minus;2) = min(0, +4) = <strong>0 &ge; 0</strong></code> &larr; إذن <code>D6</code> <strong>مهيمن عليه (Dominated)!</strong></li>
+              <li><strong>فحص <code>D1 = (9, 2)</code> ضد كل الباقيين (<code>D2..D6</code>):</strong>
+                vs D2: <code>min(+7, &minus;7) = &minus;7</code> | vs D3: <code>&minus;6</code> | vs D4: <code>min(&minus;1, +1) = &minus;1</code> | vs D5: <code>&minus;4</code> | vs D6: <code>&minus;4</code>.
+                <br/>أكبر رقم فيهم: <code>max(&minus;7, &minus;6, &minus;1, &minus;4, &minus;4) = <strong>&minus;1 &lt; 0</strong></code> &larr; إذن <code>D1</code> <strong>Pareto Optimal!</strong></li>
+            </ul>
+          </li>
+        </ol>
       </li>
     </ul>
   </div>
@@ -928,10 +948,9 @@
   <div class="en-strip"><span class="label-pill red">FINAL EXAM · 4.1a</span><span class="badge badge-final">★ FINAL</span> Inspired by the <strong>echolocation behavior of microbats</strong> (which emit short ultrasonic pulses and sense returning echoes to locate prey and avoid obstacles in darkness), the <strong>Bat Algorithm</strong> solves continuous/global optimization problems by balancing global exploration and local exploitation.
     <br/><strong>Idealized Bat Parameters:</strong> Each virtual bat <i>i</i> has position <b>x</b><sub><i>i</i></sub><sup><i>t</i></sup>, velocity <b>v</b><sub><i>i</i></sub><sup><i>t</i></sup>, pulse frequency <i>f<sub>i</sub></i> &isin; [<i>f</i><sub>min</sub>, <i>f</i><sub>max</sub>], <strong>loudness <i>A<sub>i</sub></i></strong> (decreases near prey), and <strong>pulse emission rate <i>r<sub>i</sub></i> &isin; [0, 1]</strong> (increases near prey).</div>
   <div class="ar-strip">
-    <strong>تفكيك الفكرة البيولوجية والـ 5 معاملات بتشبيه يثبت في دماغك:</strong>
-    تخيّل خفاش بيصطاد حشرة في الضلمة باستخدام <strong>صدى الصوت (<code>Echolocation</code>)</strong>:
+    <strong>🔗 النقلة من GA لخوارزمية الخفاش:</strong> في السكاشن 1–3 كنا في مدرسة <strong>التطوّر والوراثة (GA)</strong> — كروموسومات وأجيال وتزاوج وطفرة. دلوقتي في سؤال الفاينل المؤكد، هنتنقل لمدرسة طبيعية تانية مستوحاة من <strong>ذكاء السرب (<code>Swarm Intelligence</code>)</strong>: بدل ما الحلول «تتزاوج»، الحلول هنا «<strong>خفافيش بتطير مع بعض في الضلمة</strong>» وتوجّه بعضها نحو أحسن حل باستخدام <strong>صدى الصوت (<code>Echolocation</code>)</strong>!
     <ul>
-      <li>لما يكون <strong>بعيد ولسه بيدوّر</strong> (<code>Global Exploration</code>): بيصرخ <strong>بصوت عالي جداً (<code>A<sub>i</sub> &uarr;</code>)</strong> ونبضات <strong>قليلة وبطيئة (<code>r<sub>i</sub> &darr;</code>)</strong> عشان الصوت يوصل مسافة بعيدة!</li>
+      <li>لما الخفاش يكون <strong>بعيد ولسه بيدوّر</strong> (<code>Global Exploration</code>): بيصرخ <strong>بصوت عالي جداً (<code>A<sub>i</sub> &uarr;</code>)</strong> ونبضات <strong>قليلة وبطيئة (<code>r<sub>i</sub> &darr;</code>)</strong> عشان الصوت يوصل مسافة بعيدة!</li>
       <li>لما <strong>يقرب من الفريسة (الحل الأمثل <code>x<sub>*</sub></code>)</strong> (<code>Local Exploitation</code>): صوته <strong>يهدى ويوطى (<code>A<sub>i</sub> &darr;</code>)</strong> ومعدل نبضاته <strong>يسرع جداً (<code>r<sub>i</sub> &uarr;</code>)</strong> عشان يحدّد مكانها بدقة ملليمترية وينقضّ عليها!</li>
       <li>الـ 5 خصائص لكل خفاش: <strong>الموقع <code>x<sub>i</sub></code></strong> (الحل المقترح)، <strong>السرعة <code>v<sub>i</sub></code></strong> (اتجاه ومقدار حركته)، <strong>التردد <code>f<sub>i</sub></code></strong> (بيتحكم في حجم القفزة)، <strong>شدة الصوت <code>A<sub>i</sub></code></strong>، و<strong>معدل النبض <code>r<sub>i</sub></code></strong>!</li>
     </ul>
